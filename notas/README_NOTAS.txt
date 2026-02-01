@@ -11,10 +11,12 @@ QA Engineering Challenge - Notas (Cleber)
 - MetaMask: erro ao validar RPC (remove https / não obtém chainId). Resolver depois.
 
 3) Contas exigidas (3):
-- OWNER/DEPLOYER: 0xb4F7FD4Ea3686De6bc6408CF7841f861D222D484
+- OWNER/DEPLOYER: 0x416679D111Db8c02C658321D27cdFFaCdD3B8F19
 - USER_A: 0xD07c86AB9Ebb23cB58B616bF1cc3e96A2E433f5A
 - USER_B: 0x15b22844743481B5a7eA4eba8e861Bb8351c4280
-Obs: não registrar private keys aqui. Somente lembrar de criar/guardar em .env quando tiver o repo.
+
+“Private key do OWNER veio por e-mail e será usada no .env como PRIVATE_KEY_OWNER (não commitar).”
+Obs: não registrar private keys aqui. Somente lembrar de criar/guardar em .env local.
 
 4) Cenários obrigatórios do teste (E2E):
 - Deployment & Ownership (owner = deployer)
