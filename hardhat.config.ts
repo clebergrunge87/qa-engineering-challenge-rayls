@@ -5,12 +5,16 @@ import "dotenv/config";
 const RPC_URL = process.env.RPC_URL || "";
 const CHAIN_ID = process.env.CHAIN_ID ? Number(process.env.CHAIN_ID) : 0;
 
-// NUNCA commitar chave. Ela fica só no .env local (que já está no .gitignore).
+// NUNCA commitar chaves. Elas ficam só no .env local (que já está no .gitignore).
 const PRIVATE_KEY_OWNER = process.env.PRIVATE_KEY_OWNER || "";
 const PRIVATE_KEY_USER_A = process.env.PRIVATE_KEY_USER_A || "";
 const PRIVATE_KEY_USER_B = process.env.PRIVATE_KEY_USER_B || "";
 
-const accounts = [PRIVATE_KEY_OWNER, PRIVATE_KEY_USER_A, PRIVATE_KEY_USER_B].filter(Boolean);
+// Hardhat costuma exigir private key como 0x + 64 hex
+const with0x = (k: string) => (k.startsWith("0x") ? k : `0x${k}`);
+const accounts = [PRIVATE_KEY_OWNER, PRIVATE_KEY_USER_A, PRIVATE_KEY_USER_B]
+  .filter(Boolean)
+  .map(with0x);
 
 const config: HardhatUserConfig = {
   solidity: "0.8.28",
